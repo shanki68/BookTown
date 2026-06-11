@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BookTown — discover and purchase your next favorite book">
+  <meta name="author" content="Sumit Chhichholia">
+  <title>BookTown | Your Online Bookstore</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo" aria-label="BookTown home">
+        <span class="logo__icon">📚</span>
+        <span class="logo__text">BookTown</span>
+      </a>
+
+      <div class="search" role="search">
+        <label for="search-input" class="visually-hidden">Search books</label>
+        <input
+          type="search"
+          id="search-input"
+          class="search__input"
+          placeholder="Search by title, author, or genre..."
+          autocomplete="off"
+        >
+        <button type="button" class="search__clear" id="search-clear" aria-label="Clear search" hidden>&times;</button>
+      </div>
+
+      <nav class="nav" aria-label="Main navigation">
+        <button type="button" class="nav__link nav__link--active" data-filter="all">All</button>
+        <button type="button" class="nav__link" data-filter="fiction">Fiction</button>
+        <button type="button" class="nav__link" data-filter="non-fiction">Non-Fiction</button>
+        <button type="button" class="nav__link" data-filter="sci-fi">Sci-Fi</button>
+        <button type="button" class="nav__link" data-filter="mystery">Mystery</button>
+      </nav>
+
+      <button type="button" class="cart-toggle" id="cart-toggle" aria-label="Open shopping cart">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        <span class="cart-toggle__count" id="cart-count">0</span>
+      </button>
+
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="hero__eyebrow">Welcome to BookTown</p>
+          <h1>Find Your Next <em>Great Read</em></h1>
+          <blockquote class="hero__quote">
+            <p>&ldquo;A reader lives a thousand lives before he dies. The man who never reads lives only one.&rdquo;</p>
+            <cite>— George R.R. Martin</cite>
+          </blockquote>
+          <button type="button" class="btn btn--primary" id="hero-cta">Explore Bestsellers</button>
+        </div>
+        <div class="hero__stats">
+          <div class="stat">
+            <span class="stat__value" id="book-count">0</span>
+            <span class="stat__label">Titles</span>
+          </div>
+          <div class="stat">
+            <span class="stat__value">4.8★</span>
+            <span class="stat__label">Avg Rating</span>
+          </div>
+          <div class="stat">
+            <span class="stat__value">Free</span>
+            <span class="stat__label">Shipping ₹499+</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog" id="catalog">
+      <div class="container">
+        <div class="catalog__header">
+          <h2 id="catalog-title">All Books</h2>
+          <div class="catalog__controls">
+            <label for="sort-select" class="visually-hidden">Sort books</label>
+            <select id="sort-select" class="sort-select">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Highest Rated</option>
+              <option value="title">Title A–Z</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="results-info" id="results-info" aria-live="polite"></p>
+
+        <div class="book-grid" id="book-grid" role="list"></div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-state__icon">🔍</div>
+          <h3>No books found</h3>
+          <p>Try adjusting your search or filter to find what you're looking for.</p>
+          <button type="button" class="btn btn--secondary" id="reset-filters">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="logo__icon">📚</span>
+        <span class="logo__text">BookTown</span>
+        <p>Your neighborhood bookstore, online.</p>
+      </div>
+      <div class="footer__links">
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+        <a href="#">Shipping</a>
+        <a href="#">Returns</a>
+      </div>
+      <p class="footer__copy">&copy; 2026 BookTown. All rights reserved.</p>
+      <p class="footer__creator">Created with ❤️ by <strong>Sumit Chhichholia</strong></p>
+    </div>
+  </footer>
+
+  <!-- Cart Sidebar -->
+  <aside class="cart" id="cart" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart__overlay" id="cart-overlay"></div>
+    <div class="cart__panel">
+      <header class="cart__header">
+        <h2>Your Cart</h2>
+        <button type="button" class="cart__close" id="cart-close" aria-label="Close cart">&times;</button>
+      </header>
+
+      <div class="cart__items" id="cart-items"></div>
+
+      <div class="cart__empty" id="cart-empty">
+        <p>Your cart is empty</p>
+        <button type="button" class="btn btn--secondary" id="continue-shopping">Continue Shopping</button>
+      </div>
+
+      <footer class="cart__footer" id="cart-footer" hidden>
+        <div class="cart__summary">
+          <div class="cart__row">
+            <span>Subtotal</span>
+            <span id="cart-subtotal">₹0</span>
+          </div>
+          <div class="cart__row cart__row--muted">
+            <span>Shipping</span>
+            <span id="cart-shipping">Calculated at checkout</span>
+          </div>
+          <div class="cart__row cart__row--total">
+            <span>Total</span>
+            <span id="cart-total">₹0</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn--primary btn--full" id="checkout-btn">Proceed to Checkout</button>
+        <button type="button" class="btn btn--ghost btn--full" id="clear-cart">Clear Cart</button>
+      </footer>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Book Detail Modal -->
+  <dialog class="modal" id="book-modal" aria-labelledby="modal-title">
+    <div class="modal__content" id="modal-content"></div>
+    <button type="button" class="modal__close" id="modal-close" aria-label="Close details">&times;</button>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

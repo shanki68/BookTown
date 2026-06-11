@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1a1a2e"/>
+      <stop offset="50%" stop-color="#4a1942"/>
+      <stop offset="100%" stop-color="#c45c26"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#bg)"/>
+  <text x="200" y="180" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#ffd89b">Immortals of</text>
+  <text x="200" y="230" text-anchor="middle" font-family="Georgia, serif" font-size="48" fill="#fff8f0">Meluha</text>
+  <text x="200" y="290" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#f4c4a0" font-style="italic">Amish Tripathi</text>
+  <text x="200" y="420" text-anchor="middle" font-size="64" fill="#ffd89b" opacity="0.6">8</text>
+</svg>
