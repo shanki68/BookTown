@@ -1,5 +1,10 @@
 # BookTown
 
+**Live Demo:** https://shanki68.github.io/BookTown/  
+**GitHub:** https://github.com/shanki68/BookTown
+
+
+
 A fully functional book-purchasing website built with  HTML, CSS, and JavaScript.
 
 **Author:** Sumit Chhichholia
